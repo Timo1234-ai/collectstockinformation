@@ -149,7 +149,6 @@ def analyze_ticker(ticker_symbol: str) -> dict:
 
         # ---- Revenue Growth ------------------------------------------------
         revenue_growth = _safe_get(info, "revenueGrowth")
-        quarterly_revenue_growth = _safe_get(info, "revenueGrowth")  # annual YoY from info
         total_revenue = _safe_get(info, "totalRevenue")
         gross_margins = _safe_get(info, "grossMargins")
         operating_margins = _safe_get(info, "operatingMargins")
@@ -233,7 +232,7 @@ def _compute_disruption_score(info: dict, revenue_data: dict) -> dict:
         else:
             pts = 0
         score += pts
-        reasoning.append(f"Revenue growth YoY {_pct(rg)} → {pts}/40 pts")
+        reasoning.append(f"Revenue Growth (YoY) {_pct(rg)} → {pts}/40 pts")
     else:
         reasoning.append("Revenue growth data unavailable → 0/40 pts")
 
